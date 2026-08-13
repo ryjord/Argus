@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-plex-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Status — fixed, mode-invariant, never reused for data series */
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+
+  /* Metric-coded series — fixed assignment, never cycled */
+  --color-metric-temperature: var(--metric-temperature);
+  --color-metric-humidity: var(--metric-humidity);
+  --color-metric-light: var(--metric-light);
+  --color-metric-energy: var(--metric-energy);
+  --color-metric-occupancy: var(--metric-occupancy);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---- Light (control room, daylight) ---- */
+:root {
+  --background: #f7f6f1;
+  --foreground: #141815;
+  --card: #ffffff;
+  --card-foreground: #141815;
+  --popover: #ffffff;
+  --popover-foreground: #141815;
+  --primary: #2a78d6;
+  --primary-foreground: #ffffff;
+  --secondary: #eeece4;
+  --secondary-foreground: #141815;
+  --muted: #eeece4;
+  --muted-foreground: #5b6560;
+  --accent: #eeece4;
+  --accent-foreground: #141815;
+  --destructive: #d03b3b;
+  --destructive-foreground: #ffffff;
+  --border: #e0ded4;
+  --input: #e0ded4;
+  --ring: color-mix(in oklab, #2a78d6 55%, transparent);
+  --radius: 0.5rem;
+
+  --status-good: #0ca30c;
+  --status-warning: #c98500;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --metric-temperature: #eb6834;
+  --metric-humidity: #1baf7a;
+  --metric-light: #eda100;
+  --metric-energy: #4a3aa7;
+  --metric-occupancy: #2a78d6;
+
+  --chart-1: var(--metric-temperature);
+  --chart-2: var(--metric-humidity);
+  --chart-3: var(--metric-light);
+  --chart-4: var(--metric-energy);
+  --chart-5: var(--metric-occupancy);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141815;
+  --sidebar-primary: #2a78d6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eeece4;
+  --sidebar-accent-foreground: #141815;
+  --sidebar-border: #e0ded4;
+  --sidebar-ring: #2a78d6;
+}
+
+/* ---- Dark (control room, primary mode) ---- */
+.dark {
+  --background: #101211;
+  --foreground: #e9ebe9;
+  --card: #161817;
+  --card-foreground: #e9ebe9;
+  --popover: #161817;
+  --popover-foreground: #e9ebe9;
+  --primary: #3987e5;
+  --primary-foreground: #f5f8ff;
+  --secondary: #1c1f1e;
+  --secondary-foreground: #e9ebe9;
+  --muted: #1c1f1e;
+  --muted-foreground: #99a19c;
+  --accent: #1e2120;
+  --accent-foreground: #e9ebe9;
+  --destructive: #d03b3b;
+  --destructive-foreground: #ffffff;
+  --border: color-mix(in oklab, #e9ebe9 10%, transparent);
+  --input: color-mix(in oklab, #e9ebe9 12%, transparent);
+  --ring: color-mix(in oklab, #3987e5 55%, transparent);
+
+  --status-good: #14b814;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #e2544f;
+
+  --metric-temperature: #d95926;
+  --metric-humidity: #1fb37f;
+  --metric-light: #c98500;
+  --metric-energy: #9085e9;
+  --metric-occupancy: #3987e5;
+
+  --chart-1: var(--metric-temperature);
+  --chart-2: var(--metric-humidity);
+  --chart-3: var(--metric-light);
+  --chart-4: var(--metric-energy);
+  --chart-5: var(--metric-occupancy);
+
+  --sidebar: #161817;
+  --sidebar-foreground: #e9ebe9;
+  --sidebar-primary: #3987e5;
+  --sidebar-primary-foreground: #f5f8ff;
+  --sidebar-accent: #1e2120;
+  --sidebar-accent-foreground: #e9ebe9;
+  --sidebar-border: color-mix(in oklab, #e9ebe9 10%, transparent);
+  --sidebar-ring: #3987e5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .nameplate {
+    font-family: var(--font-plex-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+}
