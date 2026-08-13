@@ -10,27 +10,25 @@ interface SparklineProps {
 
 /** A small inline trend trace for a stat tile — decorative support for a
  * value that is already labeled and numbered beside it, so it carries no
- * axes, ticks or tooltip of its own. */
+ * axes, ticks or tooltip of its own. The fill is a flat, low-opacity tint of
+ * the line color rather than a top-to-bottom gradient — at 32px tall a
+ * gradient's fade compresses into what reads as a solid block, especially
+ * on a light surface. */
 export function Sparkline({ data, color, domain }: SparklineProps) {
   const points = data.map((v, i) => ({ i, v }));
-  const gradientId = `spark-${color.replace("#", "")}`;
 
   return (
     <ResponsiveContainer width="100%" height={32}>
-      <AreaChart data={points} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
-        <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity={0.35} />
-            <stop offset="100%" stopColor={color} stopOpacity={0} />
-          </linearGradient>
-        </defs>
+      <AreaChart data={points} margin={{ top: 3, right: 0, bottom: 0, left: 0 }}>
         <YAxis hide domain={domain ?? ["dataMin - 1", "dataMax + 1"]} />
         <Area
           type="monotone"
           dataKey="v"
           stroke={color}
           strokeWidth={1.5}
-          fill={`url(#${gradientId})`}
+          fill={color}
+          fillOpacity={0.12}
+          dot={false}
           isAnimationActive
           animationDuration={450}
           animationEasing="ease-out"
